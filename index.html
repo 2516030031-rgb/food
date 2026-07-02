@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ti?m Ð? An Online - Ð?t Hàng Nhanh</title>
+    <style>
+        /* === PH?N CSS: GIAO DI?N TRANG WEB === */
+        :root {
+            --primary-color: #ff4757;
+            --secondary-color: #2ed573;
+            --dark-color: #2f3542;
+            --light-bg: #f1f2f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        header {
+            text-align: center;
+            background: linear-gradient(135deg, #ff6b81, var(--primary-color));
+            color: white;
+            padding: 40px 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            margin: 10px 0 0 0;
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        /* Danh sách món an */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .menu-title {
+            text-align: center;
+            margin: 40px 0 20px 0;
+            position: relative;
+        }
+
+        .menu-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .food-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .food-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .food-img-container {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .food-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .food-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .food-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .food-info h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.3em;
+        }
+
+        .price {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.4em;
+            margin: 0 0 15px 0;
+        }
+
+        .btn-order {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: background 0.2s;
+            width: 100%;
+        }
+
+        .btn-order:hover {
+            background-color: #21b853;
+        }
+
+        /* Form d?t hàng */
+        .order-section {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .order-section h2 {
+            text-align: center;
+            margin-top: 0;
+            color: var(--dark-color);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        form input, form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1em;
+            transition: border-color 0.2s;
+        }
+
+        form input:focus, form textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        form input[readonly] {
+            background-color: #f1f2f6;
+            color: #7f8c8d;
+            font-weight: bold;
+            border-color: #ddd;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: #ff2e44;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: var(--dark-color);
+            color: white;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>?? TI?M AN V?T FOODIE ??</h1>
+        <p>Món an chu?n v? - Giao hàng siêu t?c trong 30 phút</p>
+    </header>
+
+    <div class="container">
+        <h2 class="menu-title">TH?C ÐON HÔM NAY</h2>
+
+        <section class="menu">
+            <div class="food-card">
+                <div class="food-img-container">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600" alt="Pizza Th?p C?m">
+                </div>
+                <div class="food-info">
+                    <h3>Pizza Th?p C?m Size L</h3>
+                    <p class="price">129.000 d</p>
+                    <button class="btn-order" onclick="chonMon('Pizza Th?p C?m Size L (129.000 d)')">Ð?t Mua Ngay</button>
+                </div>
+            </div>
+
+            <div class="food-card">
+                <div class="food-img-container">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" alt="Hamburger Bò">
+                </div>
+                <div class="food-info">
+                    <h3>Hamburger Bò Phô Mai</h3>
+                    <p class="price">49.000 d</p>
+                    <button class="btn-order" onclick="chonMon('Hamburger Bò Phô Mai (49.000 d)')">Ð?t Mua Ngay</button>
+                </div>
+            </div>
+
+            <div class="food-card">
+                <div class="food-img-container">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600" alt="Salad Tr?n">
+                </div>
+                <div class="food-info">
+                    <h3>Salad ?c Gà S?t Mè</h3>
+                    <p class="price">55.000 d</p>
+                    <button class="btn-order" onclick="chonMon('Salad ?c Gà S?t Mè (55.000 d)')">Ð?t Mua Ngay</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="order-section" id="khu-vuc-dat-hang">
+            <h2>?? THÔNG TIN Ð?T HÀNG</h2>
+            
+            <form action="THAY_LINK_FORMSPREE_C?A_B?N_VÀO_ÐÂY" method="POST">
+                
+                <div class="form-group">
+                    <label for="mon-an">Món an b?n ch?n:</label>
+                    <input type="text" id="mon-an" name="Món An Ð?t" readonly required placeholder="Vui lòng b?m 'Ð?t Mua Ngay' ? danh sách món an">
+                </div>
+
+                <div class="form-group">
+                    <label for="ten">H? và Tên khách hàng:</label>
+                    <input type="text" id="ten" name="Tên Khách Hàng" required placeholder="Nh?p tên c?a b?n">
+                </div>
+
+                <div class="form-group">
+                    <label for="sdt">S? di?n tho?i:</label>
+                    <input type="tel" id="sdt" name="S? Ði?n Tho?i" required placeholder="Nh?p s? di?n tho?i nh?n hàng">
+                </div>
+
+                <div class="form-group">
+                    <label for="dia-chi">Ð?a ch? nh?n hàng:</label>
+                    <textarea id="dia-chi" name="Ð?a Ch? Giao Hàng" rows="3" required placeholder="Nh?p rõ s? nhà, tên du?ng, qu?n/huy?n..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="ghi-chu">Ghi chú thêm (n?u có):</label>
+                    <textarea id="ghi-chu" name="Ghi Chú Khách Hàng" rows="2" placeholder="Ví d?: không l?y hành, giao gi? hành chính..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">?? XÁC NH?N G?I ÐON HÀNG</button>
+            </form>
+        </section>
+    </div>
+
+    <footer>
+        <p>© 2026 Ti?m An V?t Foodie. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function chonMon(thongTinMon) {
+            // T? d?ng di?n tên món vào ô Input trong form
+            document.getElementById('mon-an').value = thongTinMon;
+            
+            // T? d?ng cu?n màn hình xu?ng khu v?c di?n thông tin khách hàng mu?t mà
+            document.getElementById('khu-vuc-dat-hang').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+    </script>
+</body>
+</html>
